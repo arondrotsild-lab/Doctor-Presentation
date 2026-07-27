@@ -1,1 +1,2 @@
 - [Imported artifact workflows](imported-artifact-workflows.md) — remove legacy `.replit` launch entries when artifact-managed workflows already exist, or duplicate ports can crash previews.
+- [Imported artifact registration](imported-artifact-registration.md) — imported artifacts may run through managed workflows without appearing in the artifact registry or presentation pane.

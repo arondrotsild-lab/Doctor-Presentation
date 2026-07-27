@@ -1,44 +1,47 @@
-# [Project name]
+# Летние тревоги: гипергидроз и кольца Венеры
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Презентация из 21 слайда о гипергидрозе и кольцах Венеры.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm install --frozen-lockfile` — install workspace dependencies
+- `pnpm --filter @workspace/letnie-trevogi run dev` — run the slide deck locally; the managed workflow supplies `PORT` and `BASE_PATH`
+- `pnpm --filter @workspace/letnie-trevogi run typecheck` — typecheck the slide deck
+- `pnpm --filter @workspace/letnie-trevogi run validate-slides` — validate the slide manifest and slide count
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+
+The deck is served at `/letnie-trevogi/` in the Replit preview. Individual slides are available at `/letnie-trevogi/slide1` through `/letnie-trevogi/slide21`.
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- pnpm workspaces, Node.js 20, TypeScript 5.9
+- Slides: React, Vite, Tailwind CSS, Wouter
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/letnie-trevogi/src/App.tsx` — presentation shell and slide navigation
+- `artifacts/letnie-trevogi/src/data/` — slide data and content
+- `artifacts/letnie-trevogi/src/index.css` — deck-wide styling and theme
+- `artifacts/letnie-trevogi/.replit-artifact/artifact.toml` — preview path and managed service configuration
+- `attached_assets/` — source and generated image assets
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The existing slides artifact and Vite setup are preserved rather than migrated or restructured.
+- The managed artifact workflow supplies `PORT=25912` and `BASE_PATH=/letnie-trevogi/`.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+The project currently provides a browsable 21-slide presentation.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+No additional preferences recorded.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Run the deck through its managed workflow so the required `PORT` and `BASE_PATH` variables are present.
 
 ## Pointers
 
