@@ -81,7 +81,7 @@ export default function Slide03() {
           <div style={{ padding: '1.8vh 2.5vw 2vh', flex: 1 }}>
             <p
               className="font-display font-semibold mb-[1.5vh]"
-               style={{ fontSize: '2.8vw', color: '#C96852' }}
+               style={{ fontSize: '3.2vw', color: '#C96852' }}
             >
               1. Гипергидроз
             </p>
@@ -127,7 +127,7 @@ export default function Slide03() {
           <div style={{ padding: '1.8vh 2.5vw 2vh', flex: 1 }}>
             <p
               className="font-display font-semibold mb-[1.5vh]"
-               style={{ fontSize: '2.8vw', color: '#D4A078' }}
+               style={{ fontSize: '3.2vw', color: '#D4A078' }}
             >
               2. Кольца Венеры
             </p>
