@@ -30,3 +30,27 @@ externalPort = 8081
 [[ports]]
 localPort = 25912
 externalPort = 3000
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Летние тревоги: slides"
+
+[[workflows.workflow]]
+name = "Летние тревоги: slides"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PORT=25912 BASE_PATH=/letnie-trevogi/ pnpm --filter @workspace/letnie-trevogi run dev"
+waitForPort = 25912
+
+[workflows.workflow.metadata]
+outputType = "webview"
