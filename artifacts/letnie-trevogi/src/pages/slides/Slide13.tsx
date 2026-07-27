@@ -1,4 +1,4 @@
-import womanPhoto from '@assets/slide13-woman.jpg';
+import womanPhoto from '@assets/Изображение_JPEG-449F-BAE9-88-0_1785162669368.jpeg';
 
 export default function Slide13() {
   return (
@@ -84,12 +84,13 @@ export default function Slide13() {
         }}>
           <img
             src={womanPhoto}
-            alt="Молодое лицо и кольца Венеры на шее"
+            alt="Сравнение возраста и внешнего вида женщин"
             style={{
               width: '100%',
               height: '100%',
-              objectFit: 'cover',
-              objectPosition: 'center 8%',
+              objectFit: 'contain',
+              objectPosition: 'center',
+              background: '#2D211C',
               display: 'block',
             }}
           />
