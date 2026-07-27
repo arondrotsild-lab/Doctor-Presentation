@@ -220,25 +220,52 @@ function AllSlides() {
   );
 }
 
+const SIDEBAR_W = 192;
+
 // This component is used for the deployed view at `/`
 function SlideViewer() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const [dims, setDims] = useState(() => ({
-    width: Math.min(window.innerWidth, window.innerHeight * (16 / 9)),
-    height: Math.min(window.innerHeight, window.innerWidth * (9 / 16)),
-  }));
+  const sidebarRef = useRef<HTMLDivElement>(null);
+  const firstPosition = slides.length > 0 ? slides[0].position : 1;
+  const [currentPosition, setCurrentPosition] = useState(firstPosition);
+
+  const calcDims = () => {
+    const availW = window.innerWidth - SIDEBAR_W;
+    const availH = window.innerHeight;
+    return {
+      width: Math.min(availW, availH * (16 / 9)),
+      height: Math.min(availH, availW * (9 / 16)),
+    };
+  };
+
+  const [dims, setDims] = useState(calcDims);
 
   useEffect(() => {
-    const update = () => {
-      setDims({
-        width: Math.min(window.innerWidth, window.innerHeight * (16 / 9)),
-        height: Math.min(window.innerHeight, window.innerWidth * (9 / 16)),
-      });
-    };
+    const update = () => setDims(calcDims());
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
   }, []);
 
+  // Track slide changes from keyboard or click inside iframe
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type === 'advanceSlide') {
+        setCurrentPosition((pos) => {
+          const idx = slides.findIndex((s) => s.position === pos);
+          return idx < slides.length - 1 ? slides[idx + 1].position : pos;
+        });
+      } else if (event.data?.type === 'retreatSlide') {
+        setCurrentPosition((pos) => {
+          const idx = slides.findIndex((s) => s.position === pos);
+          return idx > 0 ? slides[idx - 1].position : pos;
+        });
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
+  // Forward keyboard events to iframe; also update local position
   useEffect(() => {
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
       if (
@@ -251,32 +278,110 @@ function SlideViewer() {
         return;
       if (event.key === ' ') event.preventDefault();
       iframeRef.current?.contentWindow?.dispatchEvent(
-        new KeyboardEvent('keydown', {
-          key: event.key,
-          code: event.code,
-          bubbles: true,
-        }),
+        new KeyboardEvent('keydown', { key: event.key, code: event.code, bubbles: true }),
       );
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Scroll active thumbnail into view
+  useEffect(() => {
+    const active = sidebarRef.current?.querySelector('[data-active="true"]');
+    active?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [currentPosition]);
+
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const firstPosition = slides.length > 0 ? slides[0].position : 1;
+
+  const goTo = (position: number) => {
+    setCurrentPosition(position);
+    iframeRef.current?.contentWindow?.postMessage(
+      { type: 'navigateToSlide', position },
+      '*',
+    );
+    iframeRef.current?.focus();
+  };
+
+  // Thumbnail scale: render 1920×1080 slide inside 160×90 box
+  const THUMB_W = 160;
+  const THUMB_H = 90;
+  const scale = THUMB_W / 1920;
 
   return (
-    <div
-      className="slide-viewer h-screen w-screen overflow-hidden bg-black flex items-center justify-center"
-      onClick={() => iframeRef.current?.focus()}
-    >
-      <iframe
-        ref={iframeRef}
-        src={`${base}/slide${firstPosition}`}
-        style={{ width: dims.width, height: dims.height, border: 'none' }}
-        onLoad={() => iframeRef.current?.focus()}
-        title="Slide viewer"
-      />
+    <div className="h-screen w-screen overflow-hidden bg-black flex">
+      {/* ── Left sidebar ── */}
+      <div
+        ref={sidebarRef}
+        className="flex-shrink-0 overflow-y-auto bg-zinc-950 border-r border-zinc-800"
+        style={{ width: SIDEBAR_W }}
+      >
+        {slides.map((slide) => {
+          const active = slide.position === currentPosition;
+          return (
+            <button
+              key={slide.id}
+              data-active={active}
+              onClick={() => goTo(slide.position)}
+              className={[
+                'w-full text-left px-2 py-2 flex flex-col gap-1 transition-colors',
+                active
+                  ? 'bg-zinc-700'
+                  : 'hover:bg-zinc-800',
+              ].join(' ')}
+            >
+              {/* Thumbnail */}
+              <div
+                className="relative overflow-hidden rounded"
+                style={{ width: THUMB_W, height: THUMB_H }}
+              >
+                <div
+                  style={{
+                    transform: `scale(${scale})`,
+                    transformOrigin: '0 0',
+                    width: 1920,
+                    height: 1080,
+                    pointerEvents: 'none',
+                    userSelect: 'none',
+                  }}
+                >
+                  <slide.Component />
+                </div>
+                {active && (
+                  <div className="absolute inset-0 ring-2 ring-white/60 rounded pointer-events-none" />
+                )}
+              </div>
+              {/* Slide number + title */}
+              <div className="flex items-start gap-1">
+                <span className="text-zinc-500 text-[10px] tabular-nums leading-tight flex-shrink-0">
+                  {slide.position}.
+                </span>
+                <span
+                  className={[
+                    'text-[10px] leading-tight line-clamp-2',
+                    active ? 'text-white' : 'text-zinc-400',
+                  ].join(' ')}
+                >
+                  {slide.title}
+                </span>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* ── Main viewer ── */}
+      <div
+        className="flex-1 flex items-center justify-center"
+        onClick={() => iframeRef.current?.focus()}
+      >
+        <iframe
+          ref={iframeRef}
+          src={`${base}/slide${firstPosition}`}
+          style={{ width: dims.width, height: dims.height, border: 'none' }}
+          onLoad={() => iframeRef.current?.focus()}
+          title="Slide viewer"
+        />
+      </div>
     </div>
   );
 }
