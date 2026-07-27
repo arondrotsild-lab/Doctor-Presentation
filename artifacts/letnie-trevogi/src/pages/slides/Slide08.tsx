@@ -94,35 +94,67 @@ export default function Slide08() {
           ))}
         </div>
 
-        {/* Right: patient quote on glass panel */}
+        {/* Right: patient quote — redesigned */}
         <div
           style={{
             width: '35vw',
-            background: 'rgba(253,241,232,0.72)',
-            backdropFilter: 'blur(10px)',
-            borderRadius: '1.2vw',
-            padding: '2.5vh 2.2vw',
-            border: '1px solid rgba(201,104,82,0.20)',
-            boxShadow: '0 0.4vw 2vw rgba(121,73,49,0.14)',
-            borderTop: '0.35vw solid #C96852',
+            background: 'linear-gradient(145deg, rgba(253,241,232,0.82) 0%, rgba(251,229,213,0.78) 100%)',
+            backdropFilter: 'blur(14px)',
+            borderRadius: '1.4vw',
+            padding: '2.8vh 2.4vw',
+            border: '1px solid rgba(201,104,82,0.18)',
+            boxShadow: '0 0.6vw 2.5vw rgba(121,73,49,0.18), inset 0 1px 0 rgba(255,255,255,0.6)',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
+            position: 'relative',
+            overflow: 'hidden',
           }}
         >
-          <p
-            className="font-body font-semibold"
-            style={{ fontSize: '1.55vw', color: '#C96852', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '2vh' }}
-          >
-            Главный страх пациента снимается:
-          </p>
-          {/* Quote mark */}
-          <div style={{ fontSize: '5vw', lineHeight: 0.8, color: '#D4A078', fontFamily: 'Georgia, serif', marginBottom: '1vh', opacity: 0.6 }}>
+          {/* Decorative accent line top */}
+          <div style={{
+            position: 'absolute', top: 0, left: 0, right: 0, height: '0.35vw',
+            background: 'linear-gradient(90deg, #C96852, #D4A078, #C96852)',
+            borderRadius: '1.4vw 1.4vw 0 0',
+          }} />
+
+          {/* Decorative large quote mark */}
+          <div style={{
+            position: 'absolute', top: '1.5vh', right: '1.5vw',
+            fontSize: '9vw', lineHeight: 1, color: '#C96852',
+            fontFamily: 'Georgia, serif', opacity: 0.10, pointerEvents: 'none',
+            userSelect: 'none',
+          }}>
             "
           </div>
+
+          {/* Label */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.8vw', marginBottom: '2.2vh' }}>
+            <div style={{
+              width: '0.35vw', height: '3.5vh',
+              background: 'linear-gradient(180deg, #C96852, #D4A078)',
+              borderRadius: '2px', flexShrink: 0,
+            }} />
+            <p
+              className="font-body font-semibold"
+              style={{ fontSize: '1.4vw', color: '#C96852', letterSpacing: '0.06em', lineHeight: 1.3 }}
+            >
+              Главный страх пациента<br />снимается
+            </p>
+          </div>
+
+          {/* Opening quote mark inline */}
+          <span style={{
+            fontSize: '3vw', lineHeight: 0.5, color: '#C96852',
+            fontFamily: 'Georgia, serif', opacity: 0.55,
+            display: 'block', marginBottom: '0.8vh',
+          }}>
+            "
+          </span>
+
           <p
             className="font-display"
-            style={{ fontSize: '2.1vw', color: '#2C1A10', lineHeight: 1.5, fontStyle: 'italic' }}
+            style={{ fontSize: '2.05vw', color: '#2C1A10', lineHeight: 1.6, fontStyle: 'italic', paddingLeft: '0.5vw' }}
           >
             Я не перегреюсь, потому что остальные железы продолжают работать
           </p>
