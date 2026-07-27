@@ -12,8 +12,7 @@ export default function Slide16() {
         style={{ objectPosition: 'center 35%' }}
       />
 
-      {/* ── Lighter overlays — brighter than slide 15 ── */}
-      {/* Warm cream gradient from left, more transparent */}
+      {/* ── Lighter overlays ── */}
       <div
         className="absolute inset-0"
         style={{
@@ -21,7 +20,6 @@ export default function Slide16() {
             'linear-gradient(108deg, rgba(253,241,232,0.91) 0%, rgba(247,227,208,0.82) 40%, rgba(240,212,188,0.52) 65%, rgba(220,190,165,0.18) 100%)',
         }}
       />
-      {/* Soft vignette — lighter than slide 15 */}
       <div
         className="absolute inset-0"
         style={{
@@ -46,7 +44,7 @@ export default function Slide16() {
         <div style={{ marginBottom: '1.8vh' }}>
           <p
             className="font-body uppercase tracking-widest"
-            style={{ fontSize: '1.5vw', color: '#C96852', fontWeight: 700, letterSpacing: '0.22em' }}
+            style={{ fontSize: '1.5vw', color: '#A02E16', fontWeight: 700, letterSpacing: '0.22em' }}
           >
             Кольца Венеры
           </p>
@@ -54,17 +52,17 @@ export default function Slide16() {
             className="font-display font-semibold leading-tight"
             style={{
               fontSize: '4vw',
-              color: '#2C1A10',
+              color: '#130500',
               marginTop: '0.5vh',
               textShadow: '0 1px 18px rgba(255,255,255,0.8)',
             }}
           >
             Результат и длительность
           </h2>
-          <p className="font-body" style={{ fontSize: '1.9vw', color: '#A07860', marginTop: '0.4vh' }}>
+          <p className="font-body" style={{ fontSize: '1.9vw', color: '#6B3420', marginTop: '0.4vh' }}>
             Что получает пациент:
           </p>
-          <div style={{ marginTop: '1vh', width: '5vw', height: '0.25vh', background: '#D4A078', borderRadius: '2px' }} />
+          <div style={{ marginTop: '1vh', width: '5vw', height: '0.25vh', background: '#C96852', borderRadius: '2px' }} />
         </div>
 
         {/* Two columns */}
@@ -84,20 +82,20 @@ export default function Slide16() {
                   marginBottom: '1.8vh',
                   padding: '1.4vh 1.5vw',
                   borderRadius: '0.8vw',
-                  background: 'rgba(251,232,218,0.75)',
+                  background: 'rgba(251,232,218,0.85)',
                   backdropFilter: 'blur(10px)',
-                  borderLeft: '0.35vw solid #D4A078',
-                  boxShadow: '0 2px 16px rgba(180,100,60,0.12)',
+                  borderLeft: '0.35vw solid #C96852',
+                  boxShadow: '0 2px 16px rgba(180,100,60,0.15)',
                 }}
               >
-                <p className="font-body" style={{ fontSize: '2.1vw', color: '#2C1A10', lineHeight: 1.4 }}>{text}</p>
+                <p className="font-body" style={{ fontSize: '2.1vw', color: '#1A0800', lineHeight: 1.4 }}>{text}</p>
               </div>
             ))}
           </div>
 
           {/* Right: Time info */}
           <div style={{ width: '36vw', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            <p className="font-body font-semibold" style={{ fontSize: '1.8vw', color: '#A07860', marginBottom: '1.4vh' }}>
+            <p className="font-body font-semibold" style={{ fontSize: '1.8vw', color: '#6B3420', marginBottom: '1.4vh' }}>
               Время:
             </p>
             {[
@@ -114,19 +112,19 @@ export default function Slide16() {
                   marginBottom: '1vh',
                   borderRadius: '0.6vw',
                   background: accent
-                    ? 'rgba(212,160,120,0.35)'
-                    : 'rgba(253,244,236,0.70)',
+                    ? 'rgba(201,104,82,0.22)'
+                    : 'rgba(253,244,236,0.82)',
                   backdropFilter: 'blur(10px)',
-                  borderLeft: accent ? '0.35vw solid #C96852' : '0.35vw solid #EED0BC',
+                  borderLeft: accent ? '0.35vw solid #C96852' : '0.35vw solid #D4A078',
                   boxShadow: accent
                     ? '0 3px 18px rgba(201,104,82,0.2)'
                     : '0 1px 10px rgba(180,100,60,0.08)',
                 }}
               >
-                <p className="font-body" style={{ fontSize: '1.8vw', color: '#7A5040' }}>{label}</p>
+                <p className="font-body" style={{ fontSize: '1.8vw', color: '#4A2010' }}>{label}</p>
                 <p
                   className="font-body font-semibold"
-                  style={{ fontSize: '1.8vw', color: accent ? '#B86040' : '#2C1A10' }}
+                  style={{ fontSize: '1.8vw', color: accent ? '#A03010' : '#1A0800' }}
                 >
                   {value}
                 </p>
@@ -139,7 +137,7 @@ export default function Slide16() {
       {/* ── Signature ── */}
       <p
         className="absolute font-body italic"
-        style={{ bottom: '1.8vh', right: '3vw', fontSize: '1.4vw', color: '#A07860', opacity: 0.65 }}
+        style={{ bottom: '1.8vh', right: '3vw', fontSize: '1.4vw', color: '#7A4830', opacity: 0.8 }}
       >
         Карнаущенко Жасмин Ильдаровна
       </p>
