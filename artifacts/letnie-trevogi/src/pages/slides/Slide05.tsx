@@ -38,13 +38,13 @@ export default function Slide05() {
       <div style={{ paddingTop: '4.5vh', paddingLeft: '6vw', paddingRight: '6vw', paddingBottom: '2vh' }}>
         <p
           className="font-body uppercase tracking-widest mb-[0.8vh]"
-          style={{ fontSize: '1.5vw', color: '#C96852', fontWeight: 600, letterSpacing: '0.2em' }}
+          style={{ fontSize: '1.9vw', color: '#C96852', fontWeight: 600, letterSpacing: '0.2em' }}
         >
           Гипергидроз
         </p>
         <h2
           className="font-display font-semibold leading-tight"
-          style={{ fontSize: '4vw', color: '#2C1A10' }}
+          style={{ fontSize: '5vw', color: '#2C1A10' }}
         >
           Виды гипергидроза
         </h2>
@@ -60,7 +60,7 @@ export default function Slide05() {
                 <td
                   style={{
                     padding: '1.3vh 1.8vw',
-                    fontSize: i === 0 ? '2vw' : '1.85vw',
+                    fontSize: i === 0 ? '2.5vw' : '2.3vw',
                     fontFamily: 'var(--font-body-family)',
                     fontWeight: i === 0 ? 700 : 400,
                     color: i === 0 ? '#FDF1E8' : '#2C1A10',
@@ -76,7 +76,7 @@ export default function Slide05() {
                 <td
                   style={{
                     padding: '1.3vh 1.8vw',
-                    fontSize: i === 0 ? '2vw' : '1.85vw',
+                    fontSize: i === 0 ? '2.5vw' : '2.3vw',
                     fontFamily: 'var(--font-body-family)',
                     fontWeight: i === 0 ? 700 : 400,
                     color: i === 0 ? '#FDF1E8' : '#2C1A10',
