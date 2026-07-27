@@ -71,35 +71,58 @@ export default function Slide13() {
       {/* ── RIGHT: photo ── */}
       <div
         className="flex items-center justify-center"
-        style={{ width: '46%', paddingTop: '4vh', paddingBottom: '4vh', paddingRight: '4vw' }}
-      >
-        <div style={{
+        style={{
+          width: '46%',
+          paddingTop: '4vh',
+          paddingBottom: '4vh',
+          paddingRight: '4vw',
           position: 'relative',
-          width: '100%',
-          height: '100%',
-          borderRadius: '2vw',
-          overflow: 'hidden',
-          boxShadow: '0 8px 60px rgba(100,40,10,0.35), 0 2px 16px rgba(0,0,0,0.18)',
-          border: '0.2vw solid rgba(255,255,255,0.6)',
-        }}>
+        }}
+      >
+        {/* The photo is softly masked into the warm background, with no card edge. */}
+        <div
+          style={{
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            overflow: 'visible',
+          }}
+        >
           <img
             src={womanPhoto}
             alt="Сравнение возраста и внешнего вида женщин"
             style={{
-              width: '100%',
+              width: 'auto',
               height: '100%',
+              maxWidth: '100%',
               objectFit: 'contain',
               objectPosition: 'center',
-              background: '#2D211C',
               display: 'block',
+              filter: 'saturate(0.9) contrast(0.98)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, rgba(0,0,0,0.96) 72%, transparent 100%)',
+              maskImage:
+                'radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, rgba(0,0,0,0.96) 72%, transparent 100%)',
             }}
           />
-          {/* subtle warm overlay on photo edges */}
-          <div style={{
-            position: 'absolute', inset: 0,
-            background: 'linear-gradient(180deg, transparent 55%, rgba(180,80,30,0.22) 100%)',
-            pointerEvents: 'none',
-          }} />
+          {/* A warm veil ties the image into the surrounding palette. */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: '7% 0',
+              background:
+                'linear-gradient(90deg, rgba(235,191,165,0.42) 0%, transparent 19%, transparent 82%, rgba(212,160,120,0.2) 100%)',
+              mixBlendMode: 'soft-light',
+              pointerEvents: 'none',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 70% 72% at 50% 50%, #000 54%, transparent 100%)',
+              maskImage:
+                'radial-gradient(ellipse 70% 72% at 50% 50%, #000 54%, transparent 100%)',
+            }}
+          />
         </div>
       </div>
 
