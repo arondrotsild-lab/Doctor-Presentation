@@ -1,3 +1,5 @@
+import sweatGlandDiagram from '@assets/generated_images/sweat-gland-nobg.png';
+
 const BAR = (
   <div
     className="absolute top-0 left-0 right-0"
@@ -14,19 +16,55 @@ const SIG = (
   </p>
 );
 
+const bullets = [
+  'Внезапное появление гипергидроза',
+  'Появление в зрелом возрасте',
+  'Генерализованный характер',
+];
+
+const symptoms = [
+  'Похудение',
+  'Тахикардия',
+  'Слабость, утомляемость',
+  'Ночная потливость',
+  'Нарушения менструального цикла',
+];
+
 export default function Slide06() {
   return (
     <div
       className="relative w-screen h-screen overflow-hidden"
-      style={{ background: 'linear-gradient(155deg, #FDF1E8 0%, #F7E3D0 55%, #F0D4BC 100%)' }}
+      style={{ background: 'linear-gradient(145deg, #FDF1E8 0%, #F5DFD0 50%, #EDD0BC 100%)' }}
     >
       {BAR}
-      {/* Decorative background orbs */}
-      <div className="absolute pointer-events-none" style={{ width: '40vw', height: '40vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(201,104,82,0.09) 0%, transparent 65%)', top: '-12vw', right: '-8vw' }} />
-      <div className="absolute pointer-events-none" style={{ width: '28vw', height: '28vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(212,160,120,0.11) 0%, transparent 65%)', bottom: '-8vw', left: '-5vw' }} />
-      <div className="absolute pointer-events-none" style={{ width: '18vw', height: '18vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(201,104,82,0.06) 0%, transparent 65%)', bottom: '10vw', right: '15vw' }} />
 
-      <div style={{ paddingTop: '4.5vh', paddingLeft: '6vw', paddingRight: '6vw', paddingBottom: '1.5vh' }}>
+      {/* Background orbs */}
+      <div className="absolute pointer-events-none" style={{ width: '45vw', height: '45vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(201,104,82,0.08) 0%, transparent 65%)', top: '-14vw', right: '-10vw' }} />
+      <div className="absolute pointer-events-none" style={{ width: '30vw', height: '30vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(212,160,120,0.10) 0%, transparent 65%)', bottom: '-10vw', left: '-6vw' }} />
+
+      {/* Diagram — large, background-free, right side decorative */}
+      <div
+        className="absolute pointer-events-none"
+        style={{ right: '-2vw', bottom: '-4vh', width: '38vw', opacity: 0.92 }}
+      >
+        <img
+          src={sweatGlandDiagram}
+          alt="Строение потовой железы"
+          style={{ width: '100%', display: 'block' }}
+        />
+      </div>
+
+      {/* Soft gradient fade over diagram on the left edge so it blends */}
+      <div
+        className="absolute pointer-events-none"
+        style={{
+          right: 0, bottom: 0, width: '42vw', height: '100%',
+          background: 'linear-gradient(to right, #F5DFD0 0%, rgba(245,223,208,0) 38%)',
+        }}
+      />
+
+      {/* Header */}
+      <div style={{ paddingTop: '4.5vh', paddingLeft: '6vw', paddingRight: '45vw', paddingBottom: '1.5vh', position: 'relative' }}>
         <p
           className="font-body uppercase tracking-widest mb-[0.8vh]"
           style={{ fontSize: '1.5vw', color: '#C96852', fontWeight: 600, letterSpacing: '0.2em' }}
@@ -35,75 +73,67 @@ export default function Slide06() {
         </p>
         <h2
           className="font-display font-semibold leading-tight"
-          style={{ fontSize: '4vw', color: '#2C1A10' }}
+          style={{ fontSize: '3.8vw', color: '#2C1A10' }}
         >
-          Дифференциальная диагностика
+          Дифференциальная<br />диагностика
         </h2>
-        <p className="font-body" style={{ fontSize: '1.9vw', color: '#A07860', marginTop: '0.5vh' }}>
-          На что обратить внимание:
-        </p>
         <div style={{ marginTop: '1.2vh', width: '5vw', height: '0.25vh', background: '#C96852', borderRadius: '2px' }} />
       </div>
 
-      <div
-        className="flex"
-        style={{ paddingLeft: '6vw', paddingRight: '6vw', gap: '3vw', paddingTop: '0.5vh' }}
-      >
-        {/* Left: main bullets */}
-        <div style={{ flex: 1 }}>
-          {[
-            'Внезапное появление гипергидроза',
-            'Появление в зрелом возрасте',
-            'Генерализованный характер',
-          ].map((text, i) => (
-            <div key={i} className="flex items-start" style={{ marginBottom: '1.8vh', gap: '1vw' }}>
-              <div style={{ width: '0.5vw', height: '0.5vw', borderRadius: '50%', background: '#C96852', flexShrink: 0, marginTop: '0.8vh' }} />
-              <p className="font-body" style={{ fontSize: '2vw', color: '#2C1A10', lineHeight: 1.4 }}>{text}</p>
-            </div>
-          ))}
+      {/* Content — left column only, diagram sits on right */}
+      <div style={{ paddingLeft: '6vw', paddingRight: '44vw', paddingTop: '1.5vh', position: 'relative' }}>
 
-          {/* Nested: Сопутствующие симптомы */}
-          <div className="flex items-start" style={{ marginBottom: '1.8vh', gap: '1vw' }}>
-            <div style={{ width: '0.5vw', height: '0.5vw', borderRadius: '50%', background: '#C96852', flexShrink: 0, marginTop: '0.8vh' }} />
-            <div>
-              <p className="font-body font-semibold" style={{ fontSize: '2vw', color: '#2C1A10', lineHeight: 1.4 }}>
-                Сопутствующие симптомы:
+        <p className="font-body font-semibold" style={{ fontSize: '1.7vw', color: '#A07860', marginBottom: '1.6vh' }}>
+          На что обратить внимание:
+        </p>
+
+        {/* Main bullets */}
+        {bullets.map((text, i) => (
+          <div key={i} className="flex items-start" style={{ marginBottom: '1.4vh', gap: '1vw' }}>
+            <div style={{ width: '0.45vw', height: '0.45vw', borderRadius: '50%', background: '#C96852', flexShrink: 0, marginTop: '0.75vh' }} />
+            <p className="font-body" style={{ fontSize: '1.9vw', color: '#2C1A10', lineHeight: 1.4 }}>{text}</p>
+          </div>
+        ))}
+
+        {/* Сопутствующие симптомы block */}
+        <div
+          style={{
+            marginTop: '1.8vh',
+            padding: '1.6vh 1.8vw',
+            borderRadius: '0.8vw',
+            background: 'rgba(201,104,82,0.08)',
+            borderLeft: '0.35vw solid #C96852',
+          }}
+        >
+          <p className="font-body font-semibold" style={{ fontSize: '1.9vw', color: '#2C1A10', marginBottom: '1vh' }}>
+            Сопутствующие симптомы:
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6vh 2vw' }}>
+            {symptoms.map((s, i) => (
+              <p key={i} className="font-body" style={{ fontSize: '1.65vw', color: '#7A4A38' }}>
+                — {s}
               </p>
-              <div style={{ marginLeft: '1.5vw', marginTop: '0.8vh', display: 'flex', flexDirection: 'column', gap: '0.7vh' }}>
-                <p className="font-body" style={{ fontSize: '1.75vw', color: '#7A4A38' }}>— Похудение</p>
-                <p className="font-body" style={{ fontSize: '1.75vw', color: '#7A4A38' }}>— Тахикардия</p>
-                <p className="font-body" style={{ fontSize: '1.75vw', color: '#7A4A38' }}>— Слабость, утомляемость</p>
-                <p className="font-body" style={{ fontSize: '1.75vw', color: '#7A4A38' }}>— Ночная потливость</p>
-                <p className="font-body" style={{ fontSize: '1.75vw', color: '#7A4A38' }}>— Нарушения менструального цикла</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Right: Action box */}
-        <div style={{ width: '30vw' }}>
-          <div
-            style={{
-              background: '#FBE5D5',
-              borderRadius: '1vw',
-              padding: '3vh 2vw',
-              borderLeft: '0.4vw solid #C96852',
-              marginTop: '1vh',
-            }}
-          >
-            <p
-              className="font-display font-semibold mb-[2vh]"
-              style={{ fontSize: '2.2vw', color: '#C96852' }}
-            >
-              Действие
-            </p>
-            <p
-              className="font-body"
-              style={{ fontSize: '1.9vw', color: '#2C1A10', lineHeight: 1.5 }}
-            >
-              Направляем к терапевту или эндокринологу для исключения вторичного гипергидроза
-            </p>
-          </div>
+        {/* Action pill */}
+        <div
+          style={{
+            marginTop: '2vh',
+            padding: '1.4vh 2vw',
+            borderRadius: '0.8vw',
+            background: 'linear-gradient(135deg, #C96852 0%, #D4906A 100%)',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '1vw',
+            boxShadow: '0 0.4vw 1.2vw rgba(201,104,82,0.30)',
+          }}
+        >
+          <div style={{ width: '0.5vw', height: '0.5vw', borderRadius: '50%', background: 'rgba(255,255,255,0.7)', flexShrink: 0 }} />
+          <p className="font-body font-semibold" style={{ fontSize: '1.7vw', color: '#FDF1E8', lineHeight: 1.3 }}>
+            Направляем к терапевту / эндокринологу для исключения вторичного гипергидроза
+          </p>
         </div>
       </div>
 
