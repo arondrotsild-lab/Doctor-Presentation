@@ -1,14 +1,14 @@
 const BAR = (
   <div
     className="absolute top-0 left-0 right-0"
-    style={{ height: '0.7vh', background: 'linear-gradient(90deg, #C4978F, #A8BDB8)' }}
+    style={{ height: '0.7vh', background: 'linear-gradient(90deg, #C96852, #D4A078)' }}
   />
 );
 
 const SIG = (
   <p
     className="absolute font-body italic"
-    style={{ bottom: '1.8vh', right: '3vw', fontSize: '1.4vw', color: '#9B8A86', opacity: 0.7 }}
+    style={{ bottom: '1.8vh', right: '3vw', fontSize: '1.4vw', color: '#A07860', opacity: 0.7 }}
   >
     Карнаущенко Жасмин Ильдаровна
   </p>
@@ -18,24 +18,28 @@ export default function Slide04() {
   return (
     <div
       className="relative w-screen h-screen overflow-hidden"
-      style={{ background: '#FAF6F2' }}
+      style={{ background: 'linear-gradient(155deg, #FDF1E8 0%, #F7E3D0 55%, #F0D4BC 100%)' }}
     >
       {BAR}
+      {/* Decorative background orbs */}
+      <div className="absolute pointer-events-none" style={{ width: '40vw', height: '40vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(201,104,82,0.09) 0%, transparent 65%)', top: '-12vw', right: '-8vw' }} />
+      <div className="absolute pointer-events-none" style={{ width: '28vw', height: '28vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(212,160,120,0.11) 0%, transparent 65%)', bottom: '-8vw', left: '-5vw' }} />
+      <div className="absolute pointer-events-none" style={{ width: '18vw', height: '18vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(201,104,82,0.06) 0%, transparent 65%)', bottom: '10vw', right: '15vw' }} />
 
       <div style={{ paddingTop: '4.5vh', paddingLeft: '6vw', paddingRight: '6vw', paddingBottom: '2vh' }}>
         <p
           className="font-body uppercase tracking-widest mb-[0.8vh]"
-          style={{ fontSize: '1.5vw', color: '#C4978F', fontWeight: 600, letterSpacing: '0.2em' }}
+          style={{ fontSize: '1.5vw', color: '#C96852', fontWeight: 600, letterSpacing: '0.2em' }}
         >
           Гипергидроз
         </p>
         <h2
           className="font-display font-semibold leading-tight"
-          style={{ fontSize: '4vw', color: '#2D2523' }}
+          style={{ fontSize: '4vw', color: '#2C1A10' }}
         >
           Гипергидроз — это...
         </h2>
-        <div style={{ marginTop: '1.5vh', width: '5vw', height: '0.25vh', background: '#C4978F', borderRadius: '2px' }} />
+        <div style={{ marginTop: '1.5vh', width: '5vw', height: '0.25vh', background: '#C96852', borderRadius: '2px' }} />
       </div>
 
       <div style={{ paddingLeft: '6vw', paddingRight: '6vw', paddingTop: '1vh' }}>
@@ -53,15 +57,15 @@ export default function Slide04() {
               marginBottom: '2.2vh',
               padding: '1.5vh 1.5vw',
               borderRadius: '0.8vw',
-              background: item.highlight ? '#F4EBE8' : 'transparent',
-              borderLeft: item.highlight ? '0.35vw solid #C4978F' : '0.35vw solid #E8D9D5',
+              background: item.highlight ? '#FBE5D5' : 'transparent',
+              borderLeft: item.highlight ? '0.35vw solid #C96852' : '0.35vw solid #EED0BC',
             }}
           >
             <p
               className="font-body"
               style={{
                 fontSize: '2.1vw',
-                color: item.highlight ? '#2D2523' : '#2D2523',
+                color: item.highlight ? '#2C1A10' : '#2C1A10',
                 lineHeight: 1.4,
                 fontWeight: item.highlight ? 600 : 400,
               }}

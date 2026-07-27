@@ -2,12 +2,16 @@ export default function Slide13() {
   return (
     <div
       className="relative w-screen h-screen overflow-hidden flex flex-col"
-      style={{ background: 'linear-gradient(145deg, #EBF2F0 0%, #D9ECEA 40%, #C8E3E0 100%)' }}
+      style={{ background: 'linear-gradient(145deg, #F5D5C0 0%, #EBBFA5 40%, #E0A888 70%, #D4946E 100%)' }}
     >
+
+      {/* Decorative orbs */}
+      <div className="absolute pointer-events-none" style={{ width: '55vw', height: '55vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%)', top: '-20vw', right: '-15vw' }} />
+      <div className="absolute pointer-events-none" style={{ width: '35vw', height: '35vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 60%)', bottom: '-12vw', left: '-8vw' }} />
       {/* Top bar */}
       <div
         className="absolute top-0 left-0 right-0"
-        style={{ height: '1vh', background: 'linear-gradient(90deg, #A8BDB8, #C4978F)' }}
+        style={{ height: '1vh', background: 'linear-gradient(90deg, #D4A078, #C96852)' }}
       />
 
       {/* Section label */}
@@ -17,26 +21,26 @@ export default function Slide13() {
       >
         <p
           className="font-body uppercase tracking-widest mb-[3vh]"
-          style={{ fontSize: '1.6vw', color: '#5A8A84', fontWeight: 600, letterSpacing: '0.3em' }}
+          style={{ fontSize: '1.6vw', color: '#C96852', fontWeight: 600, letterSpacing: '0.3em' }}
         >
           Часть II
         </p>
 
         <h1
           className="font-display font-semibold text-center leading-tight mb-[3vh]"
-          style={{ fontSize: '5.5vw', color: '#2D2523', textWrap: 'balance' }}
+          style={{ fontSize: '5.5vw', color: '#2C1A10', textWrap: 'balance' }}
         >
           Кольца Венеры
         </h1>
 
         <p
           className="font-body text-center mb-[5vh]"
-          style={{ fontSize: '2.2vw', color: '#4A7A76', fontWeight: 300 }}
+          style={{ fontSize: '2.2vw', color: '#8C4A30', fontWeight: 300 }}
         >
           Горизонтальные поперечные складки на передней поверхности шеи
         </p>
 
-        <div style={{ width: '8vw', height: '0.25vh', background: '#A8BDB8', marginBottom: '4vh' }} />
+        <div style={{ width: '8vw', height: '0.25vh', background: '#D4A078', marginBottom: '4vh' }} />
 
         {/* Bullets */}
         <div style={{ display: 'flex', gap: '4vw', justifyContent: 'center' }}>
@@ -55,7 +59,7 @@ export default function Slide13() {
                 maxWidth: '20vw',
               }}
             >
-              <p className="font-body" style={{ fontSize: '1.85vw', color: '#2D2523', lineHeight: 1.4 }}>{text}</p>
+              <p className="font-body" style={{ fontSize: '1.85vw', color: '#2C1A10', lineHeight: 1.4 }}>{text}</p>
             </div>
           ))}
         </div>
@@ -64,7 +68,7 @@ export default function Slide13() {
         <div style={{ marginTop: '3.5vh' }}>
           <p
             className="font-display text-center"
-            style={{ fontSize: '2.4vw', color: '#2D2523', fontStyle: 'italic', lineHeight: 1.4 }}
+            style={{ fontSize: '2.4vw', color: '#2C1A10', fontStyle: 'italic', lineHeight: 1.4 }}
           >
             «Моё лицо — 35 лет, моя шея — 50»
           </p>
@@ -74,13 +78,13 @@ export default function Slide13() {
       {/* Bottom bar */}
       <div
         className="absolute bottom-0 left-0 right-0"
-        style={{ height: '0.5vh', background: 'linear-gradient(90deg, #C4978F, #A8BDB8)' }}
+        style={{ height: '0.5vh', background: 'linear-gradient(90deg, #C96852, #D4A078)' }}
       />
 
       {/* Signature */}
       <p
         className="absolute font-body italic"
-        style={{ bottom: '1.8vh', right: '3vw', fontSize: '1.4vw', color: '#5A8A84', opacity: 0.7 }}
+        style={{ bottom: '1.8vh', right: '3vw', fontSize: '1.4vw', color: '#C96852', opacity: 0.7 }}
       >
         Карнаущенко Жасмин Ильдаровна
       </p>

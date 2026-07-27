@@ -11,11 +11,11 @@
 }
 
 :root {
-  --slide-primary: #C4978F;
-  --slide-accent: #A8BDB8;
-  --slide-bg: #FAF6F2;
-  --slide-text: #2D2523;
-  --slide-muted: #9B8A86;
+  --slide-primary: #C96852;
+  --slide-accent: #D4A078;
+  --slide-bg: #FDF1E8;
+  --slide-text: #2C1A10;
+  --slide-muted: #A07860;
   --font-display-family: 'Cormorant Garamond', Georgia, serif;
   --font-body-family: 'Nunito Sans', 'Helvetica Neue', sans-serif;
   color-scheme: light;
