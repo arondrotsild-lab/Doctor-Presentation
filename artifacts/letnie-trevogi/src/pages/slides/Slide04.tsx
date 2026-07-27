@@ -1,3 +1,5 @@
+import hyperhidrosisPhoto from '@assets/generated_images/hyperhidrosis-clinical-photo.jpg';
+
 const BAR = (
   <div
     className="absolute top-0 left-0 right-0"
@@ -42,7 +44,7 @@ export default function Slide04() {
         <div style={{ marginTop: '1.5vh', width: '5vw', height: '0.25vh', background: '#C96852', borderRadius: '2px' }} />
       </div>
 
-      <div style={{ paddingLeft: '6vw', paddingRight: '6vw', paddingTop: '1vh' }}>
+      <div style={{ paddingLeft: '6vw', paddingTop: '1vh', width: '70vw' }}>
         {[
           { text: 'Патологическое усиленное потоотделение', highlight: false },
           { text: 'Не связано с физической нагрузкой, температурой или эмоциями', highlight: false },
@@ -74,6 +76,26 @@ export default function Slide04() {
             </p>
           </div>
         ))}
+      </div>
+
+      <div
+        className="absolute overflow-hidden rounded-2xl"
+        style={{
+          top: '30vh',
+          right: '6vw',
+          width: '18vw',
+          height: '31vh',
+          border: '0.35vw solid rgba(255,255,255,0.75)',
+          boxShadow: '0 1.2vw 2.5vw rgba(121,73,49,0.14)',
+          background: '#FBE5D5',
+        }}
+      >
+        <img
+          src={hyperhidrosisPhoto}
+          alt="Ненавязчивый визуальный пример гипергидроза"
+          className="h-full w-full object-cover"
+          style={{ objectPosition: 'center center' }}
+        />
       </div>
 
       {SIG}
