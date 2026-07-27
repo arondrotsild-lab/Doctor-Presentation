@@ -1,0 +1,1 @@
+- [Imported artifact workflows](imported-artifact-workflows.md) — remove legacy `.replit` launch entries when artifact-managed workflows already exist, or duplicate ports can crash previews.
