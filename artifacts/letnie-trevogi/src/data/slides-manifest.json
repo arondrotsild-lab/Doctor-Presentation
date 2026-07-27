@@ -158,5 +158,13 @@
     "title": "Заключение",
     "description": "Сводная таблица и ключевые принципы",
     "speakerNotes": ""
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440021",
+    "position": 21,
+    "filepath": "src/pages/slides/Slide21.tsx",
+    "title": "Благодарю за внимание",
+    "description": "Финальный слайд с фото автора",
+    "speakerNotes": ""
   }
 ]
