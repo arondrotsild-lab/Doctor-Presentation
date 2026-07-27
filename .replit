@@ -20,6 +20,10 @@ author = "agent"
 task = "workflow.run"
 args = "artifacts/api-server: API Server"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Летние тревоги: слайды"
+
 [[workflows.workflow]]
 name = "artifacts/api-server: API Server"
 author = "agent"
@@ -31,6 +35,17 @@ outputType = "console"
 task = "shell.exec"
 args = "PORT=8080 pnpm --filter @workspace/api-server run dev"
 waitForPort = 8080
+
+[[workflows.workflow]]
+name = "Летние тревоги: слайды"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PORT=25912 BASE_PATH=/letnie-trevogi/ pnpm --filter @workspace/letnie-trevogi run dev"
 
 [agent]
 stack = "PNPM_WORKSPACE"
