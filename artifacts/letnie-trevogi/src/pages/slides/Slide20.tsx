@@ -1,101 +1,145 @@
+import bgPhoto from '/slide20-bg.jpg';
+
+const summaryRows = [
+  ['', 'Гипергидроз', 'Кольца Венеры'],
+  ['Метод', 'Ботулинотерапия', 'Бланширование'],
+  ['Механизм', 'Блокировка сигнала к потовой железе', 'Расслабление платизмы'],
+  ['Эффект', 'Сухость', 'Сглаживание складок'],
+  ['Длительность', '6–9 месяцев', '4–6 месяцев'],
+];
+
+const principles = [
+  'Дифференциальная диагностика',
+  'Честность с пациентом',
+  'Калибровка ожиданий',
+  'Чёткие рекомендации',
+  'Комплексный подход',
+];
+
 export default function Slide20() {
-  const summaryRows = [
-    ['', 'Гипергидроз', 'Кольца Венеры'],
-    ['Проблема', 'Избыточное потоотделение', 'Складки на шее'],
-    ['Метод', 'Ботулинотерапия', 'Бланширование'],
-    ['Механизм', 'Блокировка сигнала к потовой железе', 'Расслабление платизмы'],
-    ['Эффект', 'Сухость', 'Сглаживание складок'],
-    ['Длительность', '6–9 месяцев', '4–6 месяцев'],
-  ];
-
-  const principles = [
-    'Дифференциальная диагностика',
-    'Честность с пациентом',
-    'Калибровка ожиданий',
-    'Чёткие рекомендации',
-    'Комплексный подход',
-  ];
-
   return (
-    <div
-      className="relative w-screen h-screen overflow-hidden"
-      style={{ background: 'linear-gradient(155deg, #FDF1E8 0%, #F7E3D0 55%, #F0D4BC 100%)' }}
-    >
+    <div className="relative w-screen h-screen overflow-hidden">
 
-      {/* Decorative background orbs */}
-      <div className="absolute pointer-events-none" style={{ width: '40vw', height: '40vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(201,104,82,0.09) 0%, transparent 65%)', top: '-12vw', right: '-8vw' }} />
-      <div className="absolute pointer-events-none" style={{ width: '28vw', height: '28vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(212,160,120,0.11) 0%, transparent 65%)', bottom: '-8vw', left: '-5vw' }} />
-      {/* Top bar */}
-      <div
-        className="absolute top-0 left-0 right-0"
-        style={{ height: '1vh', background: 'linear-gradient(90deg, #C96852, #D4A078)' }}
+      {/* ── Full-bleed photo ── */}
+      <img
+        src={bgPhoto}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ objectPosition: 'center 20%' }}
       />
 
-      <div style={{ paddingTop: '4vh', paddingLeft: '6vw', paddingRight: '6vw', paddingBottom: '1vh' }}>
-        <p
-          className="font-body uppercase tracking-widest mb-[0.6vh]"
-          style={{ fontSize: '1.4vw', color: '#C96852', fontWeight: 600, letterSpacing: '0.2em' }}
-        >
-          Заключение
-        </p>
-        <h2
-          className="font-display font-semibold leading-tight"
-          style={{ fontSize: '3.8vw', color: '#2C1A10' }}
-        >
-          Летние тревоги — под контролем профессионала
-        </h2>
-        <div style={{ marginTop: '1vh', width: '5vw', height: '0.25vh', background: '#C96852', borderRadius: '2px' }} />
-      </div>
+      {/* ── Bright light overlay ── */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(110deg, rgba(255,250,246,0.96) 0%, rgba(253,242,232,0.92) 35%, rgba(250,232,215,0.75) 58%, rgba(240,215,190,0.30) 100%)',
+        }}
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 130% 110% at 30% 55%, transparent 48%, rgba(180,110,55,0.16) 100%)',
+        }}
+      />
 
-      {/* Summary table */}
-      <div style={{ paddingLeft: '6vw', paddingRight: '6vw', paddingTop: '0.5vh' }}>
-        <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: '0' }}>
+      {/* ── Top bar ── */}
+      <div
+        className="absolute top-0 left-0 right-0"
+        style={{ height: '1vh', background: 'linear-gradient(90deg, #C96852, #E8A878, #C96852)' }}
+      />
+
+      {/* ── Content ── */}
+      <div
+        className="relative flex flex-col h-full"
+        style={{ paddingTop: '3.8vh', paddingLeft: '5.5vw', paddingRight: '5.5vw', paddingBottom: '1vh' }}
+      >
+
+        {/* ── Hero headline ── */}
+        <div style={{ marginBottom: '2vh' }}>
+          <p
+            className="font-body uppercase tracking-widest"
+            style={{ fontSize: '1.35vw', color: '#9E2810', fontWeight: 700, letterSpacing: '0.28em' }}
+          >
+            Заключение
+          </p>
+          <h2
+            className="font-display font-extrabold leading-tight"
+            style={{
+              fontSize: '3.7vw',
+              background: 'linear-gradient(100deg, #180400 0%, #6B1A06 50%, #180400 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              marginTop: '0.3vh',
+            }}
+          >
+            Летние тревоги — под контролем профессионала
+          </h2>
+          <div style={{ marginTop: '0.8vh', width: '5vw', height: '0.28vh', background: '#C96852', borderRadius: '2px' }} />
+        </div>
+
+        {/* ── Summary table ── */}
+        <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: '0', marginBottom: '1.8vh' }}>
           <tbody>
             {summaryRows.map((row, i) => (
               <tr key={i}>
+                {/* Row label */}
                 <td
                   style={{
-                    padding: '1.1vh 1.5vw',
-                    fontSize: i === 0 ? '1.65vw' : '1.75vw',
+                    padding: '1.05vh 1.4vw',
+                    fontSize: i === 0 ? '1.6vw' : '1.65vw',
                     fontFamily: 'var(--font-body-family)',
-                    fontWeight: i === 0 ? 700 : 600,
-                    color: i === 0 ? '#FDF1E8' : '#A07860',
-                    background: i === 0 ? '#C96852' : i % 2 === 0 ? '#FDF1E8' : '#FDF4EC',
-                    borderBottom: '1px solid #EED0BC',
+                    fontWeight: 700,
+                    color: i === 0 ? '#FFF5EE' : '#7A2C10',
+                    background: i === 0
+                      ? 'rgba(180,65,35,0.82)'
+                      : i % 2 === 0 ? 'rgba(255,248,242,0.88)' : 'rgba(252,235,220,0.88)',
+                    backdropFilter: 'blur(8px)',
+                    borderBottom: '1px solid rgba(201,104,82,0.20)',
                     width: '18%',
-                    borderTopLeftRadius: i === 0 ? '0.5vw' : '0',
-                    borderBottomLeftRadius: i === summaryRows.length - 1 ? '0.5vw' : '0',
+                    borderTopLeftRadius: i === 0 ? '0.6vw' : '0',
+                    borderBottomLeftRadius: i === summaryRows.length - 1 ? '0.6vw' : '0',
                   }}
                 >
                   {row[0]}
                 </td>
+                {/* Гипергидроз */}
                 <td
                   style={{
-                    padding: '1.1vh 1.5vw',
-                    fontSize: i === 0 ? '1.65vw' : '1.75vw',
+                    padding: '1.05vh 1.4vw',
+                    fontSize: i === 0 ? '1.6vw' : '1.65vw',
                     fontFamily: 'var(--font-body-family)',
-                    fontWeight: i === 0 ? 700 : 400,
-                    color: i === 0 ? '#FDF1E8' : '#2C1A10',
-                    background: i === 0 ? '#C96852' : i % 2 === 0 ? '#FDF1E8' : '#FBE5D5',
-                    borderBottom: '1px solid #EED0BC',
-                    borderLeft: i === 0 ? '1px solid rgba(255,255,255,0.3)' : '1px solid #EED0BC',
+                    fontWeight: i === 0 ? 700 : 500,
+                    color: i === 0 ? '#FFF5EE' : '#120400',
+                    background: i === 0
+                      ? 'rgba(180,65,35,0.72)'
+                      : i % 2 === 0 ? 'rgba(255,248,242,0.88)' : 'rgba(252,235,220,0.88)',
+                    backdropFilter: 'blur(8px)',
+                    borderBottom: '1px solid rgba(201,104,82,0.20)',
+                    borderLeft: '1px solid rgba(201,104,82,0.18)',
                     width: '41%',
                   }}
                 >
                   {row[1]}
                 </td>
+                {/* Кольца Венеры */}
                 <td
                   style={{
-                    padding: '1.1vh 1.5vw',
-                    fontSize: i === 0 ? '1.65vw' : '1.75vw',
+                    padding: '1.05vh 1.4vw',
+                    fontSize: i === 0 ? '1.6vw' : '1.65vw',
                     fontFamily: 'var(--font-body-family)',
-                    fontWeight: i === 0 ? 700 : 400,
-                    color: i === 0 ? '#FDF1E8' : '#2C1A10',
-                    background: i === 0 ? '#D4A078' : i % 2 === 0 ? '#FDF1E8' : '#FBE8DA',
-                    borderBottom: '1px solid #EED0BC',
-                    borderLeft: i === 0 ? '1px solid rgba(255,255,255,0.3)' : '1px solid #EED0BC',
-                    borderTopRightRadius: i === 0 ? '0.5vw' : '0',
-                    borderBottomRightRadius: i === summaryRows.length - 1 ? '0.5vw' : '0',
+                    fontWeight: i === 0 ? 700 : 500,
+                    color: i === 0 ? '#FFF5EE' : '#120400',
+                    background: i === 0
+                      ? 'rgba(200,130,70,0.72)'
+                      : i % 2 === 0 ? 'rgba(255,248,242,0.88)' : 'rgba(252,235,220,0.88)',
+                    backdropFilter: 'blur(8px)',
+                    borderBottom: '1px solid rgba(201,104,82,0.20)',
+                    borderLeft: '1px solid rgba(201,104,82,0.18)',
+                    borderTopRightRadius: i === 0 ? '0.6vw' : '0',
+                    borderBottomRightRadius: i === summaryRows.length - 1 ? '0.6vw' : '0',
                     width: '41%',
                   }}
                 >
@@ -105,71 +149,102 @@ export default function Slide20() {
             ))}
           </tbody>
         </table>
-      </div>
 
-      {/* Key principles */}
-      <div style={{ paddingLeft: '6vw', paddingRight: '6vw', paddingTop: '2vh' }}>
-        <p className="font-body font-semibold mb-[1.2vh]" style={{ fontSize: '1.7vw', color: '#A07860' }}>
-          Ключевые принципы:
-        </p>
-        <div style={{ display: 'flex', gap: '1.2vw' }}>
-          {principles.map((text, i) => (
-            <div
-              key={i}
+        {/* ── Key principles ── */}
+        <div style={{ marginBottom: '2vh' }}>
+          <p className="font-body font-bold" style={{ fontSize: '1.55vw', color: '#6B2010', marginBottom: '1.1vh', letterSpacing: '0.04em' }}>
+            Ключевые принципы:
+          </p>
+          <div style={{ display: 'flex', gap: '1vw' }}>
+            {principles.map((text, i) => (
+              <div
+                key={i}
+                style={{
+                  flex: 1,
+                  background: i % 2 === 0
+                    ? 'rgba(201,104,82,0.15)'
+                    : 'rgba(212,160,120,0.14)',
+                  backdropFilter: 'blur(10px)',
+                  borderRadius: '0.7vw',
+                  padding: '1.3vh 1vw',
+                  textAlign: 'center',
+                  borderTop: `0.28vw solid ${i % 2 === 0 ? '#C96852' : '#D4A078'}`,
+                  boxShadow: '0 2px 14px rgba(180,80,30,0.12)',
+                  border: `1px solid ${i % 2 === 0 ? 'rgba(201,104,82,0.30)' : 'rgba(212,160,120,0.28)'}`,
+                  borderTopColor: i % 2 === 0 ? '#C96852' : '#D4A078',
+                  borderTopWidth: '0.28vw',
+                }}
+              >
+                <p
+                  className="font-body font-semibold"
+                  style={{ fontSize: '1.55vw', color: '#1A0600', lineHeight: 1.3 }}
+                >
+                  {text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ── Author block — prominent, memorable ── */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '1.8vh 2.4vw',
+            borderRadius: '1vw',
+            background: 'linear-gradient(100deg, rgba(201,104,82,0.13) 0%, rgba(228,168,120,0.17) 100%)',
+            backdropFilter: 'blur(14px)',
+            border: '1.5px solid rgba(201,104,82,0.38)',
+            boxShadow: '0 4px 30px rgba(180,70,30,0.14), inset 0 1px 0 rgba(255,220,180,0.45)',
+          }}
+        >
+          <div>
+            <p
+              className="font-display font-extrabold"
               style={{
-                flex: 1,
-                background: i % 2 === 0 ? '#FBE5D5' : '#FBE8DA',
-                borderRadius: '0.7vw',
-                padding: '1.4vh 1.2vw',
-                textAlign: 'center',
-                borderTop: `0.3vw solid ${i % 2 === 0 ? '#C96852' : '#D4A078'}`,
+                fontSize: '2.5vw',
+                background: 'linear-gradient(100deg, #6B1A06 0%, #C96852 55%, #8C2810 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                lineHeight: 1.2,
               }}
             >
-              <p
-                className="font-body"
-                style={{ fontSize: '1.65vw', color: '#2C1A10', lineHeight: 1.3, fontWeight: 500 }}
-              >
-                {text}
-              </p>
-            </div>
-          ))}
+              Карнаущенко Жасмин Ильдаровна
+            </p>
+            <p
+              className="font-body font-medium uppercase tracking-widest"
+              style={{ fontSize: '1.35vw', color: '#7A3010', letterSpacing: '0.22em', marginTop: '0.3vh' }}
+            >
+              Врач-косметолог
+            </p>
+          </div>
+
+          {/* Right side: feel-good tagline */}
+          <div style={{ textAlign: 'right' }}>
+            <p
+              className="font-display font-bold italic"
+              style={{
+                fontSize: '1.9vw',
+                color: '#3A0E02',
+                lineHeight: 1.4,
+                maxWidth: '26vw',
+              }}
+            >
+              Красота — это уверенность,<br />
+              <span style={{ color: '#C96852' }}>которую вы заслуживаете</span>
+            </p>
+          </div>
         </div>
+
       </div>
 
-      {/* Closing author */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '4.5vh',
-          left: '6vw',
-        }}
-      >
-        <p
-          className="font-display font-medium"
-          style={{ fontSize: '2vw', color: '#2C1A10' }}
-        >
-          Карнаущенко Жасмин Ильдаровна
-        </p>
-        <p
-          className="font-body font-light tracking-widest uppercase"
-          style={{ fontSize: '1.4vw', color: '#A07860', letterSpacing: '0.2em' }}
-        >
-          Врач-косметолог
-        </p>
-      </div>
-
-      {/* Signature */}
-      <p
-        className="absolute font-body italic"
-        style={{ bottom: '1.8vh', right: '3vw', fontSize: '1.4vw', color: '#A07860', opacity: 0.7 }}
-      >
-        Карнаущенко Жасмин Ильдаровна
-      </p>
-
-      {/* Bottom bar */}
+      {/* ── Bottom bar ── */}
       <div
         className="absolute bottom-0 left-0 right-0"
-        style={{ height: '0.5vh', background: 'linear-gradient(90deg, #C96852, #D4A078)' }}
+        style={{ height: '0.55vh', background: 'linear-gradient(90deg, #C96852, #E8A878, #C96852)' }}
       />
     </div>
   );
