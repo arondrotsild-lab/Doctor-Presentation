@@ -186,56 +186,66 @@ export default function Slide20() {
           </div>
         </div>
 
-        {/* ── Author block — prominent, memorable ── */}
+        {/* ── Author / closing block ── */}
         <div
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '1.8vh 2.4vw',
-            borderRadius: '1vw',
-            background: 'linear-gradient(100deg, rgba(201,104,82,0.13) 0%, rgba(228,168,120,0.17) 100%)',
-            backdropFilter: 'blur(14px)',
-            border: '1.5px solid rgba(201,104,82,0.38)',
-            boxShadow: '0 4px 30px rgba(180,70,30,0.14), inset 0 1px 0 rgba(255,220,180,0.45)',
+            position: 'relative',
+            overflow: 'hidden',
+            borderRadius: '1.2vw',
+            background: 'linear-gradient(105deg, #C96852 0%, #D4836A 38%, #E8A878 70%, #D4A078 100%)',
+            boxShadow: '0 8px 40px rgba(180,70,30,0.28), 0 2px 8px rgba(0,0,0,0.08)',
           }}
         >
-          <div>
-            <p
-              className="font-display font-extrabold"
-              style={{
-                fontSize: '2.5vw',
-                background: 'linear-gradient(100deg, #6B1A06 0%, #C96852 55%, #8C2810 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                lineHeight: 1.2,
-              }}
-            >
-              Карнаущенко Жасмин Ильдаровна
-            </p>
-            <p
-              className="font-body font-medium uppercase tracking-widest"
-              style={{ fontSize: '1.35vw', color: '#7A3010', letterSpacing: '0.22em', marginTop: '0.3vh' }}
-            >
-              Врач-косметолог
-            </p>
-          </div>
+          {/* Inner highlight stripe */}
+          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: 'rgba(255,255,255,0.40)', borderRadius: '1.2vw 1.2vw 0 0' }} />
+          {/* Decorative orb left */}
+          <div style={{ position: 'absolute', width: '18vw', height: '18vw', borderRadius: '50%', background: 'rgba(255,255,255,0.07)', top: '-6vw', left: '-4vw', pointerEvents: 'none' }} />
+          {/* Decorative orb right */}
+          <div style={{ position: 'absolute', width: '14vw', height: '14vw', borderRadius: '50%', background: 'rgba(255,255,255,0.06)', bottom: '-4vw', right: '8vw', pointerEvents: 'none' }} />
 
-          {/* Right side: feel-good tagline */}
-          <div style={{ textAlign: 'right' }}>
-            <p
-              className="font-display font-bold italic"
-              style={{
-                fontSize: '1.9vw',
-                color: '#3A0E02',
-                lineHeight: 1.4,
-                maxWidth: '26vw',
-              }}
-            >
-              Красота — это уверенность,<br />
-              <span style={{ color: '#C96852' }}>которую вы заслуживаете</span>
-            </p>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '2.2vh 2.8vw', position: 'relative' }}>
+            {/* Left: author */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.6vw' }}>
+              {/* Accent vertical line */}
+              <div style={{ width: '0.3vw', height: '5.5vh', borderRadius: '2px', background: 'rgba(255,255,255,0.55)', flexShrink: 0 }} />
+              <div>
+                <p
+                  className="font-display font-extrabold"
+                  style={{ fontSize: '2.4vw', color: '#FFFFFF', lineHeight: 1.15, textShadow: '0 2px 16px rgba(100,30,10,0.30)' }}
+                >
+                  Карнаущенко Жасмин Ильдаровна
+                </p>
+                <p
+                  className="font-body font-medium uppercase tracking-widest"
+                  style={{ fontSize: '1.25vw', color: 'rgba(255,255,255,0.80)', letterSpacing: '0.28em', marginTop: '0.4vh' }}
+                >
+                  Врач-косметолог
+                </p>
+              </div>
+            </div>
+
+            {/* Center dot divider */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5vh', opacity: 0.45 }}>
+              <div style={{ width: '0.4vw', height: '0.4vw', borderRadius: '50%', background: '#fff' }} />
+              <div style={{ width: '0.3vw', height: '0.3vw', borderRadius: '50%', background: '#fff' }} />
+              <div style={{ width: '0.4vw', height: '0.4vw', borderRadius: '50%', background: '#fff' }} />
+            </div>
+
+            {/* Right: tagline */}
+            <div style={{ textAlign: 'right', maxWidth: '30vw' }}>
+              <p
+                className="font-display font-bold italic"
+                style={{ fontSize: '2vw', color: '#FFFFFF', lineHeight: 1.4, textShadow: '0 2px 14px rgba(100,30,10,0.25)' }}
+              >
+                Красота — это уверенность,
+              </p>
+              <p
+                className="font-display font-bold italic"
+                style={{ fontSize: '2vw', color: 'rgba(255,255,255,0.85)', lineHeight: 1.4 }}
+              >
+                которую вы заслуживаете
+              </p>
+            </div>
           </div>
         </div>
 
