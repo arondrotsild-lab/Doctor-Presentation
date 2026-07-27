@@ -1,4 +1,6 @@
 import hyperhidrosisPhoto from '@assets/generated_images/hyperhidrosis-clinical-photo.jpg';
+import palmsPhoto from '@assets/generated_images/hyperhidrosis-palms.jpg';
+import sweatStainPhoto from '@assets/generated_images/hyperhidrosis-sweat-stain.jpg';
 
 const BAR = (
   <div
@@ -78,24 +80,40 @@ export default function Slide04() {
         ))}
       </div>
 
-      <div
-        className="absolute overflow-hidden rounded-2xl"
-        style={{
-          top: '30vh',
-          right: '6vw',
-          width: '18vw',
-          height: '31vh',
-          border: '0.35vw solid rgba(255,255,255,0.75)',
-          boxShadow: '0 1.2vw 2.5vw rgba(121,73,49,0.14)',
-          background: '#FBE5D5',
-        }}
-      >
-        <img
-          src={hyperhidrosisPhoto}
-          alt="Ненавязчивый визуальный пример гипергидроза"
-          className="h-full w-full object-cover"
-          style={{ objectPosition: 'center center' }}
-        />
+      {/* Two small thematic photos */}
+      <div className="absolute flex flex-col gap-[1.5vh]" style={{ top: '28vh', right: '5vw' }}>
+        <div
+          className="overflow-hidden rounded-xl"
+          style={{
+            width: '16vw',
+            height: '20vh',
+            border: '0.3vw solid rgba(255,255,255,0.8)',
+            boxShadow: '0 0.8vw 2vw rgba(121,73,49,0.18)',
+          }}
+        >
+          <img
+            src={palmsPhoto}
+            alt="Гипергидроз ладоней"
+            className="h-full w-full object-cover"
+            style={{ objectPosition: 'center center' }}
+          />
+        </div>
+        <div
+          className="overflow-hidden rounded-xl"
+          style={{
+            width: '16vw',
+            height: '20vh',
+            border: '0.3vw solid rgba(255,255,255,0.8)',
+            boxShadow: '0 0.8vw 2vw rgba(121,73,49,0.18)',
+          }}
+        >
+          <img
+            src={sweatStainPhoto}
+            alt="Гипергидроз подмышек"
+            className="h-full w-full object-cover"
+            style={{ objectPosition: 'center center' }}
+          />
+        </div>
       </div>
 
       {SIG}
