@@ -32,13 +32,13 @@ export default function Slide03() {
       <div style={{ paddingTop: '4vh', paddingLeft: '6vw', paddingRight: '6vw', paddingBottom: '1.5vh' }}>
         <p
           className="font-body uppercase tracking-widest mb-[0.8vh]"
-          style={{ fontSize: '1.4vw', color: '#D4A078', fontWeight: 600, letterSpacing: '0.2em' }}
+          style={{ fontSize: '1.6vw', color: '#D4A078', fontWeight: 600, letterSpacing: '0.2em' }}
         >
           Структура
         </p>
         <h2
           className="font-display font-semibold leading-tight"
-          style={{ fontSize: '3.8vw', color: '#2C1A10' }}
+          style={{ fontSize: '4.3vw', color: '#2C1A10' }}
         >
           Сегодня мы разберём:
         </h2>
@@ -56,7 +56,7 @@ export default function Slide03() {
           style={{ background: '#FBE5D5', borderTop: '0.5vh solid #C96852', display: 'flex', flexDirection: 'column' }}
         >
           {/* Photo */}
-          <div style={{ height: '34vh', overflow: 'hidden', position: 'relative', flexShrink: 0 }}>
+          <div style={{ height: '27vh', overflow: 'hidden', position: 'relative', flexShrink: 0 }}>
             <img
               src={hyperSrc}
               alt="Гипергидроз"
@@ -73,7 +73,7 @@ export default function Slide03() {
               background: '#C96852', borderRadius: '0.5vw',
               padding: '0.4vh 1vw',
             }}>
-              <p className="font-body" style={{ fontSize: '1.2vw', color: '#fff', fontWeight: 600, letterSpacing: '0.08em' }}>ГИПЕРГИДРОЗ</p>
+               <p className="font-body" style={{ fontSize: '1.4vw', color: '#fff', fontWeight: 600, letterSpacing: '0.08em' }}>ГИПЕРГИДРОЗ</p>
             </div>
           </div>
 
@@ -81,7 +81,7 @@ export default function Slide03() {
           <div style={{ padding: '1.8vh 2.5vw 2vh', flex: 1 }}>
             <p
               className="font-display font-semibold mb-[1.5vh]"
-              style={{ fontSize: '2.4vw', color: '#C96852' }}
+               style={{ fontSize: '2.8vw', color: '#C96852' }}
             >
               1. Гипергидроз
             </p>
@@ -89,7 +89,7 @@ export default function Slide03() {
               {['Что это такое', 'Почему это важно', 'Как работает ботулинотерапия', 'Результаты и рекомендации'].map((text, i) => (
                 <div key={i} className="flex items-center" style={{ gap: '0.9vw' }}>
                   <div style={{ width: '0.45vw', height: '0.45vw', borderRadius: '50%', background: '#C96852', flexShrink: 0 }} />
-                  <p className="font-body" style={{ fontSize: '1.75vw', color: '#2C1A10' }}>{text}</p>
+                  <p className="font-body" style={{ fontSize: '2vw', color: '#2C1A10' }}>{text}</p>
                 </div>
               ))}
             </div>
@@ -102,7 +102,7 @@ export default function Slide03() {
           style={{ background: '#FBE8DA', borderTop: '0.5vh solid #D4A078', display: 'flex', flexDirection: 'column' }}
         >
           {/* Photo */}
-          <div style={{ height: '34vh', overflow: 'hidden', position: 'relative', flexShrink: 0 }}>
+          <div style={{ height: '27vh', overflow: 'hidden', position: 'relative', flexShrink: 0 }}>
             <img
               src={venusSrc}
               alt="Кольца Венеры"
@@ -119,7 +119,7 @@ export default function Slide03() {
               background: '#D4A078', borderRadius: '0.5vw',
               padding: '0.4vh 1vw',
             }}>
-              <p className="font-body" style={{ fontSize: '1.2vw', color: '#fff', fontWeight: 600, letterSpacing: '0.08em' }}>КОЛЬЦА ВЕНЕРЫ</p>
+               <p className="font-body" style={{ fontSize: '1.4vw', color: '#fff', fontWeight: 600, letterSpacing: '0.08em' }}>КОЛЬЦА ВЕНЕРЫ</p>
             </div>
           </div>
 
@@ -127,7 +127,7 @@ export default function Slide03() {
           <div style={{ padding: '1.8vh 2.5vw 2vh', flex: 1 }}>
             <p
               className="font-display font-semibold mb-[1.5vh]"
-              style={{ fontSize: '2.4vw', color: '#D4A078' }}
+               style={{ fontSize: '2.8vw', color: '#D4A078' }}
             >
               2. Кольца Венеры
             </p>
@@ -135,7 +135,7 @@ export default function Slide03() {
               {['Что это такое', 'Почему появляются', 'Что такое бланширование', 'Результаты и рекомендации'].map((text, i) => (
                 <div key={i} className="flex items-center" style={{ gap: '0.9vw' }}>
                   <div style={{ width: '0.45vw', height: '0.45vw', borderRadius: '50%', background: '#D4A078', flexShrink: 0 }} />
-                  <p className="font-body" style={{ fontSize: '1.75vw', color: '#2C1A10' }}>{text}</p>
+                  <p className="font-body" style={{ fontSize: '2vw', color: '#2C1A10' }}>{text}</p>
                 </div>
               ))}
             </div>
